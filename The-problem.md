@@ -1,0 +1,33 @@
+# The problem
+
+## Diabetic retinopathy screening from fundus photographs
+
+Diabetic retinopathy is the leading cause of blindness in the working-age population of the developed world. It is estimated to affect over 93 million people.
+
+The US Center for Disease Control and Prevention estimates that 29.1 million people in the US have diabetes and the World Health Organization estimates that 347 million people have the disease worldwide. Diabetic Retinopathy (DR) is an eye disease associated with long-standing diabetes. Around 40% to 45% of Americans with diabetes have some stage of the disease. Progression to vision impairment can be slowed or averted if DR is detected in time, however this can be difficult as the disease often shows few symptoms until it is too late to provide effective treatment.
+
+Currently, detecting DR is a time-consuming and manual process that requires a trained clinician to examine and evaluate digital color fundus photographs of the retina. By the time human readers submit their reviews, often a day or two later, the delayed results lead to lost follow up, miscommunication, and delayed treatment.
+
+Clinicians can identify DR by the presence of lesions associated with the vascular abnormalities caused by the disease. While this approach is effective, its resource demands are high. The expertise and equipment required are often lacking in areas where the rate of diabetes in local populations is high and DR detection is most needed. As the number of individuals with diabetes continues to grow, the infrastructure needed to prevent blindness due to DR will become even more insufficient.
+
+The need for a comprehensive and automated method of DR screening has long been recognized, and previous efforts have made good progress using image classification, pattern recognition, and machine learning. With color fundus photography as input, the goal of this competition is to push an automated detection system to the limit of what is possible – ideally resulting in models with realistic clinical potential. The winning models will be open sourced to maximize the impact such a model can have on improving DR detection.
+
+## The problem in detail
+
+Each image has a label 0-4, with 0 healthy and 4 proliferative DR.
+3 different problems can be derived from this definition:
+- DR screening: 0-1 (healthy) vs. 2-4 (dr) (binary classification)
+- Need for referral (in MESSIDOR): 0-2 vs. 3-4? (binary classification)
+- DR grading: 0, 1, ..., 4 (multiclass/ordinal classification)
+
+## Preprocessing
+1. Find FOV. 
+2. Crop around the FOV.
+3. Apply all preprocessing filters
+   3.1. Replace all out-of-FOV pixels with image average.
+   3.2. Equalize image channels.
+4. Apply all data augmentation techniques
+   4.1. Rotations
+   4.2. Flips
+5. Downsample the images (first attempts with 128x128)
+6. Make pickles and leave it ready for Keras.
