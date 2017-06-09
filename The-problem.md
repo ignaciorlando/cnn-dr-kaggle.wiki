@@ -21,6 +21,7 @@ Each image has a label 0-4, with 0 healthy and 4 proliferative DR.
 - DR grading: 0, 1, ..., 4 (multiclass/ordinal classification)
 
 ## Preprocessing
+Training data:
 1. Find FOV. 
 2. Crop around the FOV.
 3. Apply all preprocessing filters
@@ -30,4 +31,4 @@ Each image has a label 0-4, with 0 healthy and 4 proliferative DR.
    4.1. Rotations
    4.2. Flips
 5. Downsample the images (first attempts with 128x128)
-6. Make pickles and leave it ready for Keras.
+6. Make pickles (using the training labels) and leave it ready for Keras.
